@@ -1,0 +1,71 @@
+package LibraryCatalogue;
+
+public class Magazine implements LibraryItem {
+
+    private String name;
+    private int issueNumber;
+    private String month;
+
+    // Constructor
+    public Magazine() {
+        name = "";
+        issueNumber = 0;
+        month = "";
+    }
+
+    // Getters and Setters
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        if (name == null || name.trim().isEmpty()) {
+            System.out.println("Name cannot be empty.");
+        } else {
+            this.name = name;
+        }
+    }
+
+    public int getIssueNumber() {
+        return issueNumber;
+    }
+
+    public void setIssueNumber(int issueNumber) {
+        if (issueNumber >= 1 && issueNumber <= 500) {
+            this.issueNumber = issueNumber;
+        } else {
+            System.out.println("Invalid issue number.");
+        }
+    }
+
+    public String getMonth() {
+        return month;
+    }
+
+    public void setMonth(String month) {
+        this.month = month;
+    }
+
+
+    @Override
+    public void printAllInfo() {
+
+        System.out.println("----- Magazine -----");
+        System.out.println("Name: " + name);
+        System.out.println("Issue Number: " + issueNumber);
+        System.out.println("Month: " + month);
+        System.out.println("Label: " + getLabel());
+        System.out.println("Shelf Code: " + getShelfCode());
+
+    }
+
+    @Override
+    public String getLabel() {
+        return name;
+    }
+
+    @Override
+    public String getShelfCode() {
+        return "Magazine";
+    }
+}
