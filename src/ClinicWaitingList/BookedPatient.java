@@ -1,4 +1,31 @@
-public class BookedPatient {
+package ClinicWaitingList;
+
+public class BookedPatient implements ATTENDABLE{
+
+
+
+
+    public BookedPatient(String name, int age, String slotTime) {
+        setName(name);
+        setAge(age);
+        this.slotTime = slotTime;
+    }
+
+
+    @Override
+    public void printAllInfo() {
+
+    }
+
+    @Override
+    public String getPriority() {
+        return "booked";
+    }
+
+    @Override
+    public int getWaitMinutes() {
+        return 10;
+    }
 
     private String name;
     private Integer age;

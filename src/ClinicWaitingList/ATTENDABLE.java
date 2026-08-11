@@ -1,3 +1,5 @@
+package ClinicWaitingList;
+
 public interface ATTENDABLE {
 
     void printAllInfo();
